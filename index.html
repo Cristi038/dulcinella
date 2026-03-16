@@ -6,652 +6,506 @@
 <title>Dulcinella — Dulcele Răsfăț</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
 :root {
-  --pink:       #E8A0A0;
-  --pink-deep:  #C97070;
-  --pink-soft:  #F5D5D5;
-  --pink-pale:  #FDF0EF;
-  --blush:      #FAE8E8;
-  --cream:      #FBF5EE;
-  --cream2:     #F2E8DC;
-  --warm-dark:  #2E1A1A;
-  --warm-mid:   #5C3535;
-  --warm-muted: #9E7070;
-  --white:      #FFFFFF;
-  --text:       #2E1A1A;
+  --rose-100: #FDF0EF;
+  --rose-200: #FAE8E8;
+  --rose-300: #F5D5D5;
+  --rose-400: #E8A0A0;
+  --rose-500: #D4787A;
+  --rose-600: #C97070;
+  --rose-700: #A85555;
+  --sand-50:  #FEFCF9;
+  --sand-100: #FBF5EE;
+  --sand-200: #F2E8DC;
+  --sand-300: #E8D8C4;
+  --espresso-900: #1A0F0F;
+  --espresso-800: #2E1A1A;
+  --espresso-700: #3D2222;
+  --espresso-600: #5C3535;
+  --espresso-400: #9E7070;
+  --espresso-200: #C8A8A8;
+  --gold: #C8A45A;
+  --gold-light: #E8C87A;
+  --bg-page:   var(--sand-100);
+  --bg-dark:   var(--espresso-800);
+  --text-primary:   var(--espresso-800);
+  --text-secondary: var(--espresso-400);
+  --accent:       var(--rose-600);
+  --accent-hover: var(--rose-700);
+  --gradient-hero: linear-gradient(135deg, var(--rose-200) 0%, var(--sand-100) 60%, var(--sand-200) 100%);
+  --gradient-card-hover: linear-gradient(to top, rgba(26,15,15,0.6) 0%, rgba(26,15,15,0.1) 55%, transparent 100%);
+  --gradient-dark-strip: linear-gradient(135deg, var(--espresso-900) 0%, var(--espresso-700) 50%, #4a2020 100%);
+  --shadow-xs: 0 1px 4px rgba(46,26,26,0.06);
+  --shadow-sm: 0 2px 12px rgba(46,26,26,0.08);
+  --shadow-md: 0 8px 32px rgba(46,26,26,0.12);
+  --shadow-lg: 0 20px 60px rgba(46,26,26,0.18);
+  --shadow-xl: 0 32px 80px rgba(46,26,26,0.22);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Jost', system-ui, sans-serif;
+  --ease-spring: cubic-bezier(0.22, 0.68, 0, 1.2);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms; --dur-base: 280ms; --dur-slow: 500ms; --dur-reveal: 700ms;
 }
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Jost', sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  overflow-x: hidden;
-}
-
-/* ── GRAIN TEXTURE ── */
+body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-primary); overflow-x: hidden; }
 body::after {
-  content: '';
-  position: fixed; inset: 0;
+  content: ''; position: fixed; inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none; z-index: 9999; opacity: 0.4;
+  pointer-events: none; z-index: 9999; opacity: 0.35;
 }
 
 /* ── NAV ── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 4rem;
-  height: 68px;
-  background: rgba(251,245,238,0.93);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(200,112,112,0.12);
+  padding: 0 4rem; height: 72px; background: transparent;
+  transition: background var(--dur-slow) var(--ease-out), height var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-slow) var(--ease-out), border-bottom-color var(--dur-slow);
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(251,245,238,0.94);
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+  height: 64px; box-shadow: 0 1px 0 rgba(201,112,112,0.1), var(--shadow-sm);
+  border-bottom-color: rgba(201,112,112,0.1);
 }
 .nav-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--warm-dark);
-  letter-spacing: 0.5px;
+  font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700;
+  color: var(--espresso-800); letter-spacing: 0.5px; text-decoration: none;
 }
-.nav-logo span {
-  color: var(--pink-deep);
-  font-style: italic;
-}
+.nav-logo span { color: var(--rose-600); font-style: italic; }
 .nav-links { display: flex; gap: 2.5rem; list-style: none; }
 .nav-links a {
-  color: var(--warm-muted);
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  transition: color 0.2s;
+  color: var(--espresso-400); text-decoration: none;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+  position: relative; padding-bottom: 3px; transition: color var(--dur-base);
 }
-.nav-links a:hover { color: var(--pink-deep); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 1.5px; background: var(--accent);
+  transition: width 0.3s var(--ease-out);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--accent); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-burger {
+  display: none; flex-direction: column; gap: 5px;
+  width: 36px; height: 36px; align-items: center; justify-content: center;
+  cursor: pointer; background: none; border: none; padding: 4px; color: var(--espresso-800);
+}
+.nav-burger span {
+  display: block; height: 1.5px; width: 22px; background: currentColor;
+  transition: transform 0.3s var(--ease-out), opacity 0.2s, width 0.3s; transform-origin: center;
+}
+.nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; width: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-mobile-menu {
+  position: fixed; inset: 0; z-index: 190; background: var(--sand-100);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+  transform: translateX(100%); transition: transform 0.4s var(--ease-out);
+}
+.nav-mobile-menu.open { transform: translateX(0); }
+.nav-mobile-menu a {
+  font-family: var(--font-serif); font-size: 2.4rem; font-weight: 600;
+  color: var(--espresso-800); text-decoration: none; transition: color var(--dur-base);
+}
+.nav-mobile-menu a:hover { color: var(--accent); }
+.nav-mobile-socials { display: flex; gap: 1.5rem; margin-top: 1rem; }
+.nav-mobile-socials a { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--espresso-400); }
 
 /* ── HERO ── */
 .hero {
-  min-height: 100vh;
-  padding-top: 68px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  background: var(--blush);
-  position: relative;
-  overflow: hidden;
+  min-height: 100vh; padding-top: 72px;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  background: var(--gradient-hero); position: relative; overflow: hidden;
 }
-
-/* Soft blobs */
 .hero::before {
-  content: '';
-  position: absolute;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(232,160,160,0.35) 0%, transparent 70%);
-  top: -100px; right: -80px;
-  border-radius: 50%;
+  content: ''; position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(232,160,160,0.28) 0%, transparent 65%);
+  top: -120px; right: -100px; border-radius: 50%; pointer-events: none;
 }
 .hero::after {
-  content: '';
-  position: absolute;
-  width: 350px; height: 350px;
-  background: radial-gradient(circle, rgba(201,112,112,0.18) 0%, transparent 70%);
-  bottom: 0; left: 35%;
-  border-radius: 50%;
+  content: ''; position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,112,112,0.14) 0%, transparent 70%);
+  bottom: 0; left: 30%; border-radius: 50%; pointer-events: none;
 }
-
-.hero-left {
-  padding: 5rem 3rem 5rem 6rem;
-  position: relative; z-index: 1;
+.hero-texture {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
 }
-
+.hero-left { padding: 5rem 3rem 5rem 6rem; position: relative; z-index: 1; }
+.hero-deco-line {
+  display: block; width: 0; height: 1.5px; background: var(--accent); margin-bottom: 1.4rem;
+  animation: expandLine 0.9s var(--ease-out) 0.3s forwards;
+}
+@keyframes expandLine { to { width: 52px; } }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--pink-deep);
-  margin-bottom: 1.6rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.6rem;
 }
-.hero-eyebrow::before {
-  content: '';
-  display: block;
-  width: 32px; height: 1.5px;
-  background: var(--pink-deep);
-}
-
 .hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3.2rem, 5vw, 5rem);
-  font-weight: 600;
-  line-height: 1.05;
-  color: var(--warm-dark);
-  margin-bottom: 1.5rem;
+  font-family: var(--font-serif); font-size: clamp(3.4rem, 5.2vw, 5.6rem);
+  font-weight: 600; line-height: 1.04; color: var(--espresso-800); margin-bottom: 1.6rem;
 }
-.hero h1 em {
-  font-style: italic;
-  color: var(--pink-deep);
-}
-
-.hero-desc {
-  font-size: 1rem;
-  color: var(--warm-muted);
-  line-height: 1.8;
-  max-width: 440px;
-  margin-bottom: 2.8rem;
-  font-weight: 300;
-}
-
+.hero h1 em { font-style: italic; color: var(--rose-600); }
+.hero-desc { font-size: 1rem; color: var(--espresso-400); line-height: 1.85; max-width: 440px; margin-bottom: 2.8rem; font-weight: 400; }
+.hero-btns { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .btn-primary {
-  display: inline-flex; align-items: center; gap: 0.7rem;
-  background: var(--warm-dark);
-  color: var(--white);
-  padding: 0.9rem 2.2rem;
-  font-family: 'Jost', sans-serif;
-  font-size: 0.83rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background 0.25s, transform 0.2s;
+  display: inline-flex; align-items: center; gap: 0.8rem;
+  background: var(--espresso-800); color: white;
+  padding: 1rem 2.4rem; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 1.8px; text-transform: uppercase; text-decoration: none; border-radius: 50px;
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: transform var(--dur-base), box-shadow var(--dur-base); border: none; cursor: pointer;
 }
-.btn-primary:hover { background: var(--pink-deep); transform: translateY(-2px); }
-.btn-primary .arrow { font-size: 1.1rem; transition: transform 0.2s; }
-.btn-primary:hover .arrow { transform: translateX(4px); }
-
-.hero-tags {
-  display: flex; gap: 0.8rem; flex-wrap: wrap;
-  margin-top: 2rem;
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0; background: var(--accent);
+  transform: translateX(-101%); transition: transform 0.4s var(--ease-out); z-index: -1; border-radius: inherit;
 }
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn-primary .arrow { transition: transform var(--dur-base); }
+.btn-primary:hover .arrow { transform: translateX(5px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: 1.5px solid rgba(46,26,26,0.25); color: var(--espresso-600);
+  padding: 0.95rem 2rem; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 50px;
+  transition: background var(--dur-base), border-color var(--dur-base), color var(--dur-base), transform var(--dur-base);
+}
+.btn-ghost:hover { background: var(--espresso-800); color: white; border-color: var(--espresso-800); transform: translateY(-2px); }
+.hero-tags { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
 .hero-tag-pill {
-  background: rgba(232,160,160,0.2);
-  border: 1px solid rgba(201,112,112,0.25);
-  color: var(--pink-deep);
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.3rem 0.9rem;
-  border-radius: 50px;
+  background: rgba(232,160,160,0.18); border: 1px solid rgba(201,112,112,0.22);
+  color: var(--accent); font-size: 0.73rem; font-weight: 500; padding: 0.3rem 0.9rem; border-radius: 50px;
 }
-
-.hero-right {
-  padding: 4rem 5rem 4rem 2rem;
-  display: flex; align-items: center; justify-content: center;
-  position: relative; z-index: 1;
-}
-
-.hero-img-stack {
-  position: relative;
-  width: 380px; height: 460px;
-}
+.hero-right { padding: 4rem 5rem 4rem 2rem; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+.hero-img-stack { position: relative; width: 380px; height: 460px; }
 .hero-img-main {
   width: 100%; height: 100%;
-  border-radius: 180px 180px 100px 100px;
-  overflow: hidden;
-  box-shadow: 0 30px 70px rgba(46,26,26,0.2);
-  border: 3px solid rgba(232,160,160,0.4);
+  border-radius: 40% 40% 42% 42% / 30% 30% 55% 55%;
+  overflow: hidden; box-shadow: var(--shadow-xl);
+  border: 3px solid rgba(232,160,160,0.35); position: relative;
 }
-.hero-img-main img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
+.hero-img-ring {
+  position: absolute; inset: -10px; border-radius: inherit;
+  background: conic-gradient(from 180deg, var(--rose-400), transparent 40%, var(--rose-600) 60%, transparent 90%);
+  z-index: -1; animation: spin 14s linear infinite;
 }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-img-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; display: block; }
 .hero-img-main:hover img { transform: scale(1.04); }
-
+@keyframes floatIn { from { opacity:0; transform:translateY(20px) scale(0.95); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes float { 0%,100% { transform:translateY(0px); } 50% { transform:translateY(-9px); } }
 .hero-float-card {
-  position: absolute;
-  bottom: 2.5rem; left: -3rem;
-  background: var(--white);
-  border-radius: 12px;
-  padding: 1rem 1.4rem;
-  box-shadow: 0 12px 40px rgba(46,26,26,0.15);
-  min-width: 160px;
+  position: absolute; bottom: 2.5rem; left: -3.5rem;
+  background: white; border-radius: 14px; padding: 1rem 1.4rem;
+  box-shadow: var(--shadow-lg); min-width: 160px;
+  animation: floatIn 0.8s var(--ease-out) 0.7s both, float 4s ease-in-out 1.8s infinite;
 }
-.hero-float-card .big { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--pink-deep); line-height: 1; }
-.hero-float-card .small { font-size: 0.75rem; color: var(--warm-muted); margin-top: 0.2rem; letter-spacing: 0.5px; }
-
+.hero-float-card .big { font-family: var(--font-serif); font-size: 2.4rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.hero-float-card .small { font-size: 0.73rem; color: var(--espresso-400); margin-top: 0.25rem; }
 .hero-float-card2 {
-  position: absolute;
-  top: 2rem; right: -2.5rem;
-  background: var(--pink-deep);
-  border-radius: 10px;
-  padding: 0.8rem 1.2rem;
-  box-shadow: 0 8px 24px rgba(201,112,112,0.4);
+  position: absolute; top: 2rem; right: -3rem; background: var(--accent); border-radius: 12px;
+  padding: 0.9rem 1.2rem; box-shadow: 0 8px 28px rgba(201,112,112,0.45);
+  animation: floatIn 0.8s var(--ease-out) 1s both, float 4s ease-in-out 2.5s infinite;
 }
-.hero-float-card2 .txt { font-size: 0.8rem; color: rgba(255,255,255,0.9); font-weight: 500; }
-.hero-float-card2 .icon { font-size: 1.4rem; display: block; margin-bottom: 0.2rem; }
-
-/* ── MARQUEE BAND ── */
-.band {
-  background: var(--warm-dark);
-  padding: 1rem 0;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.band-inner {
-  display: inline-flex; gap: 3rem;
-  animation: marquee 25s linear infinite;
-}
-.band-item {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(245,213,213,0.8);
-}
-.band-dot { color: var(--pink); font-size: 0.5rem; }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.hero-float-card2 .txt { font-size: 0.8rem; color: rgba(255,255,255,0.92); font-weight: 500; }
+.hero-float-card2 .icon { font-size: 1.3rem; display: block; margin-bottom: 0.25rem; }
+.hero-float-pill {
+  position: absolute; top: 50%; left: -2rem; transform: translateY(-50%);
+  background: var(--espresso-800); color: var(--rose-300);
+  border-radius: 50px; padding: 0.5rem 1rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px;
+  box-shadow: var(--shadow-md); white-space: nowrap;
+  animation: floatIn 0.8s var(--ease-out) 1.3s both, float 4s ease-in-out 1.2s infinite;
 }
 
-/* ── SECTIONS ── */
-.section-eyebrow {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 3px; text-transform: uppercase;
-  color: var(--pink-deep);
-  margin-bottom: 0.8rem;
+/* ── MARQUEE ── */
+.band { background: var(--gradient-dark-strip); padding: 1.1rem 0; overflow: hidden; white-space: nowrap; }
+.band-inner { display: flex; width: max-content; }
+.band-track {
+  display: inline-flex; gap: 2.5rem; padding-right: 2.5rem;
+  animation: marquee 30s linear infinite; will-change: transform;
 }
-.section-eyebrow::before {
-  content: ''; display: block;
-  width: 24px; height: 1.5px;
-  background: var(--pink-deep);
-}
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  font-weight: 600;
-  line-height: 1.12;
-  color: var(--warm-dark);
-  margin-bottom: 0.8rem;
-}
-.section-sub {
-  color: var(--warm-muted);
-  font-size: 0.95rem;
-  line-height: 1.8;
-  font-weight: 300;
-}
+.band:hover .band-track { animation-play-state: paused; }
+.band-item { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,213,213,0.85); }
+.band-item svg { color: var(--rose-400); flex-shrink: 0; }
+.band-dot { color: var(--rose-600); opacity: 0.5; font-size: 0.6rem; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SECTIONS COMMON ── */
+.section-eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; }
+.section-eyebrow::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--accent); }
+.section-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; line-height: 1.1; color: var(--espresso-800); margin-bottom: 0.85rem; }
+.section-sub { color: var(--espresso-400); font-size: 0.95rem; line-height: 1.85; font-weight: 400; }
 
 /* ── MENU ── */
-#meniu {
-  padding: 6rem 5rem;
-  background: var(--cream);
-}
-
-.menu-top {
-  display: flex; align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 3rem;
-  gap: 2rem; flex-wrap: wrap;
-}
+#meniu { padding: 6rem 5rem; background: var(--sand-100); }
+.menu-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap; }
 .menu-top .left { max-width: 480px; }
-
 .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.filter-btn {
-  padding: 0.45rem 1.2rem;
-  border: 1.5px solid rgba(201,112,112,0.25);
-  background: transparent;
-  border-radius: 50px;
-  font-family: 'Jost', sans-serif;
-  font-size: 0.8rem; font-weight: 500;
-  color: var(--warm-muted);
-  cursor: pointer;
-  transition: all 0.22s;
-  letter-spacing: 0.3px;
-}
-.filter-btn.active, .filter-btn:hover {
-  background: var(--warm-dark);
-  border-color: var(--warm-dark);
-  color: var(--white);
-}
-
-/* ── PRODUCT GRID ── */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 1.8rem;
-}
-
+.filter-btn { padding: 0.55rem 1.3rem; min-height: 44px; border: 1.5px solid rgba(201,112,112,0.22); background: transparent; border-radius: 50px; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; color: var(--espresso-400); cursor: pointer; transition: all var(--dur-base); }
+.filter-btn.active, .filter-btn:hover { background: var(--espresso-800); border-color: var(--espresso-800); color: white; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 2rem; }
 .product-card {
-  background: var(--white);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 2px 16px rgba(46,26,26,0.06);
-  transition: transform 0.3s cubic-bezier(.22,.68,0,1.2), box-shadow 0.3s;
-  position: relative;
+  background: white; border-radius: 20px; overflow: hidden;
+  box-shadow: var(--shadow-xs); border: 1px solid rgba(232,160,160,0.1);
+  transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+  position: relative; will-change: transform;
 }
-.product-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 16px 48px rgba(46,26,26,0.13);
+.product-card:hover { box-shadow: var(--shadow-lg); }
+.card-img-wrap { position: relative; height: 260px; overflow: hidden; background: var(--rose-200); }
+.card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease; display: block; }
+.product-card:hover .card-img-wrap img { transform: scale(1.07); }
+.card-img-wrap .overlay { position: absolute; inset: 0; background: var(--gradient-card-hover); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+.product-card:hover .card-img-wrap .overlay { opacity: 1; }
+.card-badge-wrap { position: absolute; bottom: 0.8rem; left: 0.8rem; }
+.cbadge { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 0.28rem 0.75rem; border-radius: 50px; display: inline-block; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); }
+.cbadge-pink   { background: var(--rose-600); color: white; }
+.cbadge-cream  { background: rgba(251,245,238,0.92); color: var(--espresso-600); }
+.cbadge-dark   { background: rgba(26,15,15,0.85); color: white; }
+.cbadge-gold   { background: rgba(200,164,90,0.9); color: white; }
+.card-quick-view {
+  position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%) translateY(14px);
+  background: white; color: var(--espresso-800); padding: 0.5rem 1.4rem; border-radius: 50px; border: none;
+  font-family: var(--font-sans); font-size: 0.73rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-spring);
+  white-space: nowrap; cursor: pointer; box-shadow: var(--shadow-sm);
 }
-
-.card-img-wrap {
-  position: relative;
-  height: 210px;
-  overflow: hidden;
-  background: var(--blush);
-}
-.card-img-wrap img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-  display: block;
-}
-.product-card:hover .card-img-wrap img {
-  transform: scale(1.07);
-}
-.card-img-wrap .overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(46,26,26,0.15) 0%, transparent 50%);
-}
-
-.card-badge-wrap {
-  position: absolute;
-  top: 0.8rem; right: 0.8rem;
-}
-.cbadge {
-  font-size: 0.65rem; font-weight: 700;
-  letter-spacing: 0.8px; text-transform: uppercase;
-  padding: 0.28rem 0.7rem; border-radius: 50px;
-  display: inline-block;
-}
-.cbadge-pink   { background: var(--pink-deep); color: white; }
-.cbadge-cream  { background: rgba(251,245,238,0.95); color: var(--warm-mid); }
-.cbadge-dark   { background: var(--warm-dark); color: white; }
-.cbadge-gold   { background: #C8A45A; color: white; }
-
-.card-body { padding: 1.2rem 1.5rem 1.5rem; }
-.card-code {
-  font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--pink-deep); margin-bottom: 0.25rem;
-}
-.card-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem; font-weight: 600;
-  color: var(--warm-dark);
-  margin-bottom: 0.4rem; line-height: 1.25;
-}
-.card-desc {
-  font-size: 0.82rem; color: var(--warm-muted);
-  line-height: 1.65; margin-bottom: 1rem;
-  font-weight: 300;
-}
-.card-footer {
-  display: flex; align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid var(--pink-soft);
-  padding-top: 0.85rem;
-}
-.card-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem; font-weight: 700;
-  color: var(--warm-dark);
-}
-.card-price small {
-  font-family: 'Jost', sans-serif;
-  font-size: 0.8rem; font-weight: 400;
-  color: var(--warm-muted);
-}
+.product-card:hover .card-quick-view { opacity: 1; transform: translateX(-50%) translateY(0); }
+.card-body { padding: 1.3rem 1.5rem 1.5rem; }
+.card-name { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; color: var(--espresso-800); margin-bottom: 0.45rem; line-height: 1.25; }
+.card-desc { font-size: 0.83rem; color: var(--espresso-400); line-height: 1.7; margin-bottom: 1rem; font-weight: 400; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rose-300); padding-top: 0.9rem; }
+.card-price { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; color: var(--espresso-800); }
+.card-price small { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 400; color: var(--espresso-400); }
 .card-add {
-  width: 34px; height: 34px;
-  background: var(--pink-soft);
-  border: none; border-radius: 50%;
+  width: 42px; height: 42px; background: var(--sand-100);
+  border: 1.5px solid var(--rose-300); border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 1.1rem;
-  transition: background 0.2s, transform 0.15s;
-  color: var(--pink-deep);
+  cursor: pointer; color: var(--espresso-400);
+  transition: background var(--dur-base), border-color var(--dur-base), color var(--dur-base), transform var(--dur-fast);
 }
-.card-add:hover { background: var(--pink-deep); color: white; transform: scale(1.1); }
+.card-add:hover { background: var(--rose-200); border-color: var(--rose-400); transform: scale(1.1); }
+.card-add.active { background: var(--accent); border-color: var(--accent); color: white; }
+.card-add.pulse { animation: heartPulse 0.4s var(--ease-spring); }
+@keyframes heartPulse { 0% { transform:scale(1); } 45% { transform:scale(1.35); } 100% { transform:scale(1); } }
 
 /* ── OFFER STRIP ── */
 .offer-strip {
-  margin-top: 3.5rem;
-  background: linear-gradient(135deg, var(--warm-dark) 0%, #4a2a2a 100%);
-  border-radius: 20px;
-  padding: 2.5rem 3rem;
-  display: flex; align-items: center;
-  justify-content: space-between; gap: 2rem;
-  flex-wrap: wrap;
-  position: relative; overflow: hidden;
+  margin-top: 4rem;
+  background: linear-gradient(125deg, #1A0F0F 0%, #3D2222 45%, #5C2A2A 100%);
+  border-radius: 24px; padding: 2.8rem 3.2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  position: relative; overflow: hidden; box-shadow: 0 8px 40px rgba(26,15,15,0.35);
 }
-.offer-strip::before {
-  content: '✦';
-  position: absolute; right: 2rem; top: 50%;
-  transform: translateY(-50%);
-  font-size: 8rem; color: rgba(232,160,160,0.06);
-  pointer-events: none;
-}
-.offer-strip h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem; font-weight: 600;
-  color: var(--pink-soft); margin-bottom: 0.4rem;
-}
-.offer-strip p { font-size: 0.9rem; color: rgba(245,213,213,0.65); line-height: 1.7; font-weight: 300; }
-.offer-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem; font-weight: 700;
-  color: var(--pink);
-  white-space: nowrap; line-height: 1;
-}
-.offer-price small {
-  display: block;
-  font-family: 'Jost', sans-serif;
-  font-size: 0.8rem; font-weight: 300;
-  color: rgba(245,213,213,0.5); margin-top: 0.2rem;
-}
+.offer-strip::before { content: '✦'; position: absolute; right: 3rem; top: 50%; transform: translateY(-50%); font-size: 9rem; color: rgba(232,160,160,0.1); pointer-events: none; line-height: 1; }
+.offer-strip h3 { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; color: var(--rose-300); margin-bottom: 0.45rem; }
+.offer-strip p { font-size: 0.9rem; color: rgba(245,213,213,0.6); line-height: 1.7; font-weight: 400; }
+.offer-price { font-family: var(--font-serif); font-size: 3.2rem; font-weight: 700; color: var(--rose-400); white-space: nowrap; line-height: 1; }
+.offer-price small { display: block; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 400; color: rgba(245,213,213,0.45); margin-top: 0.25rem; }
 
 /* ── ABOUT ── */
-#despre {
-  padding: 6rem 5rem;
-  background: var(--blush);
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 6rem; align-items: center;
-}
-
-.about-imgs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 240px 200px;
-  gap: 1rem;
-}
-.a-img {
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--pink-soft);
-}
-.a-img:first-child { grid-column: span 2; }
+#despre { padding: 6rem 5rem; background: var(--rose-200); display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: center; }
+.about-imgs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 280px 160px; gap: 0.8rem; position: relative; }
+.a-img { border-radius: 16px; overflow: hidden; background: var(--rose-300); }
+.a-img:first-child { grid-column: span 2; border-radius: 20px; }
+.a-img:nth-child(2) { border-radius: 20px 8px 8px 20px; }
+.a-img:nth-child(3) { border-radius: 8px 20px 20px 8px; transform: rotate(-1.5deg); }
 .a-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.about-right .section-sub { max-width: none; margin-bottom: 2rem; }
-
-.stats-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-}
-.stat-card {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 1.4rem;
-  border-left: 3px solid var(--pink);
-}
-.stat-card .n {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.4rem; font-weight: 700;
-  color: var(--pink-deep); line-height: 1;
-  display: block; margin-bottom: 0.3rem;
-}
-.stat-card .l { font-size: 0.78rem; color: var(--warm-muted); line-height: 1.4; }
+.about-img-label { position: absolute; top: 1.2rem; right: 1.2rem; background: var(--espresso-800); color: var(--rose-300); font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; padding: 0.5rem 1.1rem; border-radius: 6px; }
+.about-right .section-sub { max-width: none; margin-bottom: 1.5rem; }
+.brand-quote { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.1rem, 1.8vw, 1.45rem); font-weight: 400; color: var(--espresso-700); line-height: 1.55; border-left: 2px solid var(--rose-500); padding-left: 1.5rem; margin: 1.5rem 0 2rem; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.stat-card { background: white; border-radius: 16px; padding: 1.6rem 1.4rem; border: 1px solid rgba(232,160,160,0.12); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--rose-400), var(--rose-600)); }
+.stat-card .n { font-family: var(--font-serif); font-size: 2.7rem; font-weight: 700; line-height: 1; display: block; margin-bottom: 0.35rem; background: linear-gradient(135deg, var(--rose-600) 0%, var(--espresso-700) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat-card .l { font-size: 0.78rem; color: var(--espresso-400); line-height: 1.45; }
 
 /* ── DELIVERY ── */
-#livrare {
-  padding: 6rem 5rem;
-  background: var(--cream2);
-}
-.delivery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem; margin-top: 3rem;
-}
-.del-card {
-  background: var(--white);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
-  position: relative; overflow: hidden;
-  transition: transform 0.25s;
-}
-.del-card:hover { transform: translateY(-5px); }
-.del-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--pink) 0%, var(--pink-deep) 100%);
-}
-.del-card .icon-wrap {
-  width: 54px; height: 54px;
-  background: var(--blush);
-  border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.6rem; margin-bottom: 1.2rem;
-}
-.del-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem; font-weight: 600;
-  color: var(--warm-dark); margin-bottom: 0.6rem;
-}
-.del-card p { font-size: 0.88rem; color: var(--warm-muted); line-height: 1.7; font-weight: 300; }
+#livrare { padding: 6rem 5rem; background: var(--sand-200); }
+.delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.del-card { background: white; border-radius: 20px; padding: 2.5rem 2rem; position: relative; overflow: hidden; border: 1px solid rgba(232,160,160,0.1); box-shadow: var(--shadow-xs); transition: transform 0.3s var(--ease-out), box-shadow 0.3s; }
+.del-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.del-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--rose-400), var(--rose-600)); }
+.del-card--featured { background: var(--espresso-800); border-color: rgba(201,112,112,0.2); }
+.del-card--featured::before { background: linear-gradient(90deg, var(--rose-500), var(--gold)); }
+.del-card--featured h3 { color: white; }
+.del-card--featured p  { color: var(--espresso-200); }
+.del-card--featured .icon-wrap { background: rgba(232,160,160,0.12); }
+.del-card--featured .icon-wrap svg { color: var(--rose-400); }
+.del-card--featured .del-meta { color: var(--gold-light); }
+.icon-wrap { width: 60px; height: 60px; background: var(--rose-200); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: var(--accent); transition: background var(--dur-base), transform var(--dur-base); }
+.del-card:hover .icon-wrap { background: var(--accent); transform: scale(1.08); }
+.del-card:hover .icon-wrap svg { color: white; }
+.del-card--featured:hover .icon-wrap { background: rgba(232,160,160,0.25); }
+.del-card--featured:hover .icon-wrap svg { color: var(--rose-300); }
+.del-meta { display: inline-block; margin-bottom: 0.7rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); }
+.del-card h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600; color: var(--espresso-800); margin-bottom: 0.6rem; }
+.del-card p { font-size: 0.88rem; color: var(--espresso-400); line-height: 1.75; font-weight: 400; }
+.del-recomandat { display: inline-block; margin-bottom: 0.8rem; background: var(--gold); color: white; font-size: 0.62rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.28rem 0.75rem; border-radius: 50px; }
 
 /* ── CONTACT ── */
-#contact {
-  padding: 5rem 5rem;
-  background: var(--cream);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem; align-items: start;
-}
+#contact { padding: 6rem 5rem; background: var(--sand-100); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .contact-left h2 { margin-bottom: 0.6rem; }
 .contact-left .section-sub { margin-bottom: 2rem; }
-.contact-info { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
-.contact-info li {
-  display: flex; align-items: flex-start; gap: 0.8rem;
-  font-size: 0.9rem; color: var(--warm-muted); font-weight: 300;
-}
-.contact-info .ic {
-  width: 32px; height: 32px;
-  background: var(--blush);
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; flex-shrink: 0; margin-top: -2px;
-}
-.contact-info strong { color: var(--warm-dark); font-weight: 500; display: block; font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.1rem; }
+.contact-info { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+.contact-info li { display: flex; align-items: flex-start; gap: 0.9rem; font-size: 0.9rem; color: var(--espresso-400); font-weight: 400; }
+.contact-info .ic { width: 36px; height: 36px; background: var(--rose-200); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; margin-top: -2px; }
+.contact-info strong { color: var(--espresso-800); font-weight: 600; display: block; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.2rem; }
+.contact-info a { color: var(--accent); text-decoration: none; }
+.contact-info a:hover { text-decoration: underline; }
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+.form-group label { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--espresso-600); }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.9rem 1.1rem; background: var(--sand-50); border: 1.5px solid rgba(201,112,112,0.18); border-radius: 12px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--espresso-800); transition: border-color var(--dur-base), box-shadow var(--dur-base), background var(--dur-base); outline: none; -webkit-appearance: none; appearance: none; }
+.form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239E7070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); background: white; box-shadow: 0 0 0 3px rgba(201,112,112,0.12); }
+.form-group textarea { resize: vertical; min-height: 110px; }
+.btn-form { align-self: flex-start; margin-top: 0.4rem; }
+.form-success { text-align: center; padding: 3rem 2rem; background: var(--rose-200); border-radius: 16px; }
+.form-success-icon { width: 56px; height: 56px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; margin: 0 auto 1rem; }
+.form-success h3 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; color: var(--espresso-800); margin-bottom: 0.6rem; }
+.form-success p { color: var(--espresso-400); font-size: 0.9rem; }
 
-.contact-right { padding-top: 3.5rem; }
-.contact-right p { font-size: 0.92rem; color: var(--warm-muted); line-height: 1.8; font-weight: 300; margin-bottom: 1.8rem; }
-.btn-outline {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  border: 1.5px solid var(--warm-dark);
-  color: var(--warm-dark);
-  padding: 0.85rem 2rem;
-  font-family: 'Jost', sans-serif;
-  font-size: 0.83rem; font-weight: 600;
-  letter-spacing: 1px; text-transform: uppercase;
-  text-decoration: none; border-radius: 2px;
-  transition: all 0.22s;
-}
-.btn-outline:hover { background: var(--warm-dark); color: white; }
+/* ── NEWSLETTER ── */
+.newsletter-strip { background: var(--rose-200); padding: 3.5rem 5rem; border-top: 1px solid rgba(201,112,112,0.12); border-bottom: 1px solid rgba(201,112,112,0.12); }
+.newsletter-inner { display: flex; align-items: center; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+.newsletter-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; color: var(--espresso-800); margin-bottom: 0.4rem; }
+.newsletter-sub { font-size: 0.9rem; color: var(--espresso-400); max-width: 400px; }
+.newsletter-form { display: flex; border-radius: 50px; overflow: hidden; box-shadow: var(--shadow-md); flex-shrink: 0; }
+.newsletter-form input { padding: 0.95rem 1.6rem; border: none; outline: none; font-family: var(--font-sans); font-size: 0.88rem; min-width: 260px; background: white; color: var(--espresso-800); }
+.newsletter-form button { padding: 0.95rem 2rem; background: var(--espresso-800); color: white; border: none; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background var(--dur-base); white-space: nowrap; }
+.newsletter-form button:hover { background: var(--accent); }
 
 /* ── FOOTER ── */
-footer {
-  background: var(--warm-dark);
-  padding: 4rem 5rem 2rem;
-}
-.footer-top {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 4rem;
-  padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(232,160,160,0.12);
-  margin-bottom: 2rem;
-}
-.footer-brand-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem; font-weight: 700;
-  color: var(--pink-soft);
-  display: block; margin-bottom: 0.8rem;
-}
-.footer-desc {
-  font-size: 0.85rem; color: rgba(245,213,213,0.5);
-  line-height: 1.75; font-weight: 300;
-}
-.footer-col h4 {
-  font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--pink-soft); margin-bottom: 1.2rem;
-}
-.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+footer { background: var(--espresso-800); padding: 4.5rem 5rem 2rem; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(232,160,160,0.1); margin-bottom: 2rem; }
+.footer-brand-name { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 700; color: var(--rose-300); display: block; margin-bottom: 0.9rem; }
+.footer-desc { font-size: 0.86rem; color: rgba(245,213,213,0.45); line-height: 1.8; font-weight: 400; margin-bottom: 1.4rem; }
+.footer-socials { display: flex; gap: 0.7rem; }
+.social-link { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(232,160,160,0.1); color: rgba(245,213,213,0.5); text-decoration: none; transition: background var(--dur-base), color var(--dur-base), transform var(--dur-fast); }
+.social-link:hover { background: var(--accent); color: white; transform: translateY(-2px); }
+.footer-col h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--rose-300); margin-bottom: 1.3rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
 .footer-col li { font-size: 0.85rem; }
-.footer-col a { color: rgba(245,213,213,0.45); text-decoration: none; transition: color 0.2s; font-weight: 300; }
-.footer-col a:hover { color: var(--pink-soft); }
-.footer-bottom {
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 0.78rem; color: rgba(245,213,213,0.25); flex-wrap: wrap; gap: 0.5rem;
-}
+.footer-col a { color: rgba(245,213,213,0.4); text-decoration: none; transition: color var(--dur-base); font-weight: 400; }
+.footer-col a:hover { color: var(--rose-300); }
+.footer-col li:not(:has(a)) { color: rgba(245,213,213,0.3); font-size: 0.83rem; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: rgba(245,213,213,0.22); flex-wrap: wrap; gap: 0.5rem; padding-top: 0.5rem; }
+.footer-trust { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: rgba(245,213,213,0.25); font-weight: 500; }
+.trust-item svg { color: rgba(245,213,213,0.2); }
 
 /* ── REVEAL ANIMATIONS ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.75s cubic-bezier(.22,.68,0,1.2);
-}
-.reveal.visible { opacity: 1; transform: none; }
-.reveal-left {
-  opacity: 0; transform: translateX(-30px);
-  transition: opacity 0.7s ease, transform 0.75s ease;
-}
-.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-up { opacity:0; transform:translateY(24px); transition: opacity var(--dur-reveal) var(--ease-out) var(--delay,0ms), transform var(--dur-reveal) var(--ease-out) var(--delay,0ms); }
+.reveal-left { opacity:0; transform:translateX(-28px); transition: opacity var(--dur-reveal) var(--ease-out) var(--delay,0ms), transform var(--dur-reveal) var(--ease-out) var(--delay,0ms); }
+.reveal-right { opacity:0; transform:translateX(28px); transition: opacity var(--dur-reveal) var(--ease-out) var(--delay,0ms), transform var(--dur-reveal) var(--ease-out) var(--delay,0ms); }
+.reveal-scale { opacity:0; transform:scale(0.94); transition: opacity var(--dur-reveal) var(--ease-out) var(--delay,0ms), transform var(--dur-reveal) var(--ease-out) var(--delay,0ms); }
+.reveal-fade { opacity:0; transition: opacity var(--dur-reveal) var(--ease-out) var(--delay,0ms); }
+.reveal-up.visible,.reveal-left.visible,.reveal-right.visible,.reveal-scale.visible,.reveal-fade.visible { opacity:1; transform:none; }
+.reveal { opacity:0; transform:translateY(24px); transition: opacity var(--dur-reveal) var(--ease-out) var(--delay,0ms), transform var(--dur-reveal) var(--ease-out) var(--delay,0ms); }
+.reveal.visible { opacity:1; transform:none; }
 
 /* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  nav, #meniu, #despre, #livrare, #contact, footer, .newsletter-strip { padding-left: 3rem; padding-right: 3rem; }
+  .hero-left { padding: 4rem 2.5rem 4rem 4rem; }
+}
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-right { display: none; }
-  .hero-left { padding: 3rem 2rem; }
-  #meniu, #despre, #livrare, #contact { padding: 4rem 1.5rem; }
-  #despre, #contact { grid-template-columns: 1fr; gap: 2rem; }
-  .delivery-grid { grid-template-columns: 1fr; }
   nav { padding: 0 1.5rem; }
   .nav-links { display: none; }
-  footer { padding: 3rem 1.5rem 1.5rem; }
-  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
-  .menu-top { flex-direction: column; align-items: flex-start; }
+  .nav-burger { display: flex; }
+  #meniu, #livrare { padding: 4rem 1.5rem; }
   .about-imgs { display: none; }
+  #despre { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+  #contact { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+  .delivery-grid { grid-template-columns: 1fr; max-width: 460px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  footer, .newsletter-strip { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .menu-top { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; min-height: 100svh; background: var(--espresso-900); }
+  .hero-right { display: block !important; position: absolute; inset: 0; z-index: 0; padding: 0; }
+  .hero-img-stack { width: 100%; height: 100%; }
+  .hero-img-main { width: 100%; height: 100%; border-radius: 0; border: none; box-shadow: none; }
+  .hero-img-ring { display: none; }
+  .hero-img-main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,15,15,0.88) 0%, rgba(26,15,15,0.35) 60%, transparent 100%); }
+  .hero-left { position: relative; z-index: 1; margin-top: auto; padding: 2rem 1.5rem 3.5rem; grid-row: 1; align-self: end; }
+  .hero h1 { color: white; }
+  .hero h1 em { color: var(--rose-400); }
+  .hero-eyebrow { color: var(--rose-400); }
+  .hero-desc { color: rgba(255,255,255,0.75); }
+  .hero-tag-pill { background: rgba(232,160,160,0.15); color: var(--rose-300); }
+  .hero-float-card, .hero-float-card2, .hero-float-pill { display: none; }
+  .btn-ghost { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.3); }
+  .btn-ghost:hover { background: white; color: var(--espresso-800); border-color: white; }
+  .hero-deco-line { background: var(--rose-400); }
+  .newsletter-inner { flex-direction: column; align-items: flex-start; }
+  .newsletter-form { width: 100%; }
+  .newsletter-form input { min-width: 0; flex: 1; }
+}
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .btn-form { width: 100%; justify-content: center; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-trust { flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .offer-strip { padding: 2rem 1.8rem; }
+  .offer-strip::before { display: none; }
 }
 </style>
 </head>
 <body>
 
+<!-- MOBILE MENU OVERLAY -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="#meniu" onclick="closeMobileMenu()">Meniu</a>
+  <a href="#despre" onclick="closeMobileMenu()">Despre noi</a>
+  <a href="#livrare" onclick="closeMobileMenu()">Livrare</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <div class="nav-mobile-socials">
+    <a href="https://www.instagram.com/dulci_nella?igsh=cXpheHNtenp1ZzJm" target="_blank">Instagram</a>
+    <a href="https://www.facebook.com/share/18C93S6fqU/?mibextid=wwXIfr" target="_blank">Facebook</a>
+    <a href="https://www.tiktok.com/@fe.dulcinella?_r=1&_t=ZN-94b3jftkV42" target="_blank">TikTok</a>
+  </div>
+</div>
+
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">Dulci<span>nella</span></div>
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Dulci<span>nella</span></a>
   <ul class="nav-links">
     <li><a href="#meniu">Meniu</a></li>
     <li><a href="#despre">Despre noi</a></li>
     <li><a href="#livrare">Livrare</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Meniu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
+    <span class="hero-deco-line"></span>
     <div class="hero-eyebrow">Cofetărie Artizanală · Târgu-Mureș</div>
     <h1>Dulcele <em>Răsfăț</em><br>ca la Bunica</h1>
     <p class="hero-desc">Prăjituri și deserturi preparate zilnic, cu dragoste și ingrediente naturale. Livrăm gustul de acasă — localnicilor și românilor din toată lumea.</p>
-    <a href="#meniu" class="btn-primary">Descoperă Meniul <span class="arrow">→</span></a>
+    <div class="hero-btns">
+      <a href="#meniu" class="btn-primary">Descoperă Meniul <span class="arrow">→</span></a>
+      <a href="#despre" class="btn-ghost">Povestea noastră</a>
+    </div>
     <div class="hero-tags">
       <span class="hero-tag-pill">100% Artizanal</span>
       <span class="hero-tag-pill">Fără Conservanți</span>
@@ -661,7 +515,8 @@ footer {
   <div class="hero-right">
     <div class="hero-img-stack">
       <div class="hero-img-main">
-        <img src="https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Prăjituri artizanale Dulcinella">
+        <div class="hero-img-ring"></div>
+        <img src="https://images.pexels.com/photos/1854652/pexels-photo-1854652.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Prăjituri artizanale Dulcinella" loading="eager" fetchpriority="high">
       </div>
       <div class="hero-float-card">
         <div class="big">20+</div>
@@ -671,6 +526,7 @@ footer {
         <span class="icon">✈️</span>
         <div class="txt">Livrare<br>internațională</div>
       </div>
+      <div class="hero-float-pill">⭐ 5.0 · Calitate premium</div>
     </div>
   </div>
 </section>
@@ -678,31 +534,34 @@ footer {
 <!-- MARQUEE -->
 <div class="band">
   <div class="band-inner">
-    <span class="band-item">🌿 Ingrediente naturale</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">🍰 Preparate zilnic</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">✈️ Livrare internațională</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">❤️ Rețete tradiționale</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">🚫 Fără conservanți</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">🏆 100% Artizanal</span>
-    <span class="band-dot">✦</span>
-    <!-- repeat for seamless loop -->
-    <span class="band-item">🌿 Ingrediente naturale</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">🍰 Preparate zilnic</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">✈️ Livrare internațională</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">❤️ Rețete tradiționale</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">🚫 Fără conservanți</span>
-    <span class="band-dot">✦</span>
-    <span class="band-item">🏆 100% Artizanal</span>
-    <span class="band-dot">✦</span>
+    <div class="band-track">
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Ingrediente naturale</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Preparate zilnic</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Livrare internațională</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Rețete tradiționale</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Fără conservanți</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>100% Artizanal</span>
+      <span class="band-dot">◆</span>
+    </div>
+    <div class="band-track" aria-hidden="true">
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Ingrediente naturale</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Preparate zilnic</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>Livrare internațională</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Rețete tradiționale</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Fără conservanți</span>
+      <span class="band-dot">◆</span>
+      <span class="band-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>100% Artizanal</span>
+      <span class="band-dot">◆</span>
+    </div>
   </div>
 </div>
 
@@ -710,11 +569,11 @@ footer {
 <section id="meniu">
   <div class="menu-top">
     <div class="left">
-      <div class="section-eyebrow reveal">Catalogul nostru</div>
-      <h2 class="section-title reveal">Meniul Dulcinella</h2>
-      <p class="section-sub reveal">Produse artizanale preparate cu dragoste, din ingrediente naturale selecționate cu grijă.</p>
+      <div class="section-eyebrow reveal-fade">Catalogul nostru</div>
+      <h2 class="section-title reveal-up">Meniul Dulcinella</h2>
+      <p class="section-sub reveal-up" style="--delay:80ms">Produse artizanale preparate cu dragoste, din ingrediente naturale selecționate cu grijă.</p>
     </div>
-    <div class="filter-bar reveal">
+    <div class="filter-bar reveal-fade" style="--delay:120ms">
       <button class="filter-btn active" onclick="filterProducts(this,'all')">Toate</button>
       <button class="filter-btn" onclick="filterProducts(this,'clasic')">Clasice RO</button>
       <button class="filter-btn" onclick="filterProducts(this,'tort')">Torturi</button>
@@ -725,367 +584,411 @@ footer {
 
   <div class="products-grid" id="productsGrid">
 
+
     <!-- fiecare card: data-cat = categorii separate prin spatiu -->
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:0ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/45202/brownie-dessert-cake-sweet-45202.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Brownie Artizanal" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Bestseller</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Bestseller</span></div>
       <div class="card-body">
-        <div class="card-code">001</div>
         <div class="card-name">Brownie Artizanal</div>
         <div class="card-desc">Ciocolată belgiană densă, textură moale în interior și crocantă la exterior.</div>
         <div class="card-footer">
           <div class="card-price">18 <small>lei</small></div>
-          <button class="card-add" title="Adaugă">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:60ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/918327/pexels-photo-918327.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Ciocolată de Casă" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Popular</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Popular</span></div>
       <div class="card-body">
-        <div class="card-code">002</div>
         <div class="card-name">Ciocolată de Casă</div>
         <div class="card-desc">Preparată manual cu cacao premium și lapte integral — rețeta bunicii reinventată.</div>
         <div class="card-footer">
           <div class="card-price">12 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:120ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/239578/pexels-photo-239578.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Macarons Francezi" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Premium</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Premium</span></div>
       <div class="card-body">
-        <div class="card-code">004</div>
         <div class="card-name">Macarons Francezi</div>
         <div class="card-desc">Delicate bezele franțuzești cu ganache cremos — arome de fistic, zmeură și vanilie.</div>
         <div class="card-footer">
           <div class="card-price">8 <small>lei / buc</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="tort">
+    <div class="product-card reveal-scale" style="--delay:180ms" data-cat="tort">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/1721934/pexels-photo-1721934.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Tort Personalizabil" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-dark">La Comandă</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-dark">La Comandă</span></div>
       <div class="card-body">
-        <div class="card-code">005</div>
         <div class="card-name">Tort Personalizabil</div>
         <div class="card-desc">Creat după dorința ta — design custom, arome la alegere, inscripții personalizate.</div>
         <div class="card-footer">
           <div class="card-price">120 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="patiserie">
+    <div class="product-card reveal-scale" style="--delay:240ms" data-cat="patiserie">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/221063/pexels-photo-221063.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Vafe Clasice" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Bestseller</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Bestseller</span></div>
       <div class="card-body">
-        <div class="card-code">006</div>
         <div class="card-name">Vafe Clasice</div>
         <div class="card-desc">Crocante la exterior, moi în interior, servite cu frișcă naturală și topping de fructe.</div>
         <div class="card-footer">
           <div class="card-price">18 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert patiserie">
+    <div class="product-card reveal-scale" style="--delay:300ms" data-cat="desert patiserie">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/230325/pexels-photo-230325.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Fursecuri cu Ciocolată" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Cadou ideal</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Cadou ideal</span></div>
       <div class="card-body">
-        <div class="card-code">007</div>
         <div class="card-name">Fursecuri cu Ciocolată</div>
         <div class="card-desc">Biscuiți sfărâmicioși cu chips de ciocolată belgiană — perfecți pentru cadou.</div>
         <div class="card-footer">
           <div class="card-price">12 <small>lei / 100g</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="clasic desert">
+    <div class="product-card reveal-scale" style="--delay:360ms" data-cat="clasic desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/561884/pexels-photo-561884.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Prăjitură cu Mere" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Tradițional</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Tradițional</span></div>
       <div class="card-body">
-        <div class="card-code">008</div>
         <div class="card-name">Prăjitură cu Mere</div>
         <div class="card-desc">Mere românești proaspete, scorțișoară Ceylon și zahăr brun — gustul autentic de acasă.</div>
         <div class="card-footer">
           <div class="card-price">14 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="patiserie">
+    <div class="product-card reveal-scale" style="--delay:420ms" data-cat="patiserie">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/2135/food-france-morning-breakfast.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Croissant cu Ciocolată" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Dimineața</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Dimineața</span></div>
       <div class="card-body">
-        <div class="card-code">009</div>
         <div class="card-name">Croissant cu Ciocolată</div>
         <div class="card-desc">Foietaj franțuzesc autentic, umplut cu ganache de ciocolată neagră — perfect cu cafeaua.</div>
         <div class="card-footer">
           <div class="card-price">14 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:480ms" data-cat="desert">
       <div class="card-img-wrap">
-        <img src="data:image/png;base64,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" alt="Tiramisu" loading="lazy">
+        <img src="https://images.pexels.com/photos/6880219/pexels-photo-6880219.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Tiramisu" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">2 variante</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">2 variante</span></div>
       <div class="card-body">
-        <div class="card-code">010</div>
         <div class="card-name">Tiramisu</div>
         <div class="card-desc">Mascarpone italian, cafea espresso și pișcoturi savoiardi — clasic sau varianta Rafaelo.</div>
         <div class="card-footer">
           <div class="card-price">18 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:540ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Cheesecake Caramel Sărat" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-dark">Nou</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-dark">Nou</span></div>
       <div class="card-body">
-        <div class="card-code">011</div>
         <div class="card-name">Cheesecake Caramel Sărat</div>
         <div class="card-desc">Brânză Philadelphia, caramel bogat cu o notă sărată — desert decadent și irezistibil.</div>
         <div class="card-footer">
           <div class="card-price">22 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:600ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/132694/pexels-photo-132694.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Lava Cake" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Premium</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Premium</span></div>
       <div class="card-body">
-        <div class="card-code">012</div>
         <div class="card-name">Lava Cake</div>
         <div class="card-desc">Prăjitură caldă cu inimă de ciocolată topită — servită cu înghețată de vanilie artizanală.</div>
         <div class="card-footer">
           <div class="card-price">20 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert patiserie">
+    <div class="product-card reveal-scale" style="--delay:660ms" data-cat="desert patiserie">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/7937380/pexels-photo-7937380.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Bubble Waffle" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-dark">Trendy</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-dark">Trendy</span></div>
       <div class="card-body">
-        <div class="card-code">014</div>
         <div class="card-name">Bubble Waffle</div>
         <div class="card-desc">Vafe în formă de bulbuci, crocante, cu înghețată artizanală și topping colorat la alegere.</div>
         <div class="card-footer">
           <div class="card-price">20 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="patiserie">
+    <div class="product-card reveal-scale" style="--delay:720ms" data-cat="patiserie">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/3225506/pexels-photo-3225506.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Clătite Franceze" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Popular</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Popular</span></div>
       <div class="card-body">
-        <div class="card-code">015</div>
         <div class="card-name">Clătite Franceze</div>
         <div class="card-desc">Subțiri și fine, servite cu gem de căpșuni, ciocolată sau frișcă — opțiuni la alegere.</div>
         <div class="card-footer">
           <div class="card-price">16 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:780ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/1362534/pexels-photo-1362534.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Înghețată Artizanală" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Sezonier</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-cream">Sezonier</span></div>
       <div class="card-body">
-        <div class="card-code">018</div>
         <div class="card-name">Înghețată Artizanală</div>
         <div class="card-desc">Preparată zilnic, fără coloranți — arome de vanilie Bourbon, cacao și fructe de sezon.</div>
         <div class="card-footer">
           <div class="card-price">18 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="clasic">
+    <div class="product-card reveal-scale" style="--delay:840ms" data-cat="clasic">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/3309805/pexels-photo-3309805.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Turtă Dulce" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Cadou</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Cadou</span></div>
       <div class="card-body">
-        <div class="card-code">019</div>
         <div class="card-name">Turtă Dulce</div>
         <div class="card-desc">Cu miere, scorțișoară și cuișoare — glasată manual, perfectă cadou de Crăciun sau Paște.</div>
         <div class="card-footer">
           <div class="card-price">35 <small>lei / set</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="product-card reveal" data-cat="patiserie desert">
+    <div class="product-card reveal-scale" style="--delay:900ms" data-cat="patiserie desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/1191639/pexels-photo-1191639.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Gogoși Rafinate" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Pufos</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Pufos</span></div>
       <div class="card-body">
-        <div class="card-code">020</div>
         <div class="card-name">Gogoși Rafinate</div>
         <div class="card-desc">Pufoase, glazurate cu ciocolată albă sau neagră, cu umplutură de cremă de vanilie.</div>
         <div class="card-footer">
           <div class="card-price">14 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
     <!-- CLASICE ROMÂNEȘTI ADĂUGATE -->
-    <div class="product-card reveal" data-cat="clasic desert">
+    <div class="product-card reveal-scale" style="--delay:960ms" data-cat="clasic desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/2067396/pexels-photo-2067396.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Negresă cu Nuci" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Clasic RO</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Clasic RO</span></div>
       <div class="card-body">
-        <div class="card-code">R04</div>
         <div class="card-name">Negresă cu Nuci</div>
         <div class="card-desc">Blat umed de cacao cu miez de nucă și glazură densă de ciocolată — rețeta de suflet.</div>
         <div class="card-footer">
           <div class="card-price">11 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
 
-    <div class="product-card reveal" data-cat="patiserie clasic">
+    <div class="product-card reveal-scale" style="--delay:1020ms" data-cat="patiserie clasic">
       <div class="card-img-wrap">
-        <img src="data:image/png;base64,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" alt="Kürtős Kalács" loading="lazy">
+        <img src="https://images.pexels.com/photos/1055271/pexels-photo-1055271.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Kürtős Kalács" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Tradițional</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Tradițional</span></div>
       <div class="card-body">
-        <div class="card-code">003</div>
         <div class="card-name">Kürtős Kalács</div>
         <div class="card-desc">Cozonacul secuiesc tradițional, crocant la exterior și pufos la interior, cu zahăr caramelizat.</div>
         <div class="card-footer">
           <div class="card-price">15 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
-    <div class="product-card reveal" data-cat="clasic">
+    <div class="product-card reveal-scale" style="--delay:1080ms" data-cat="clasic">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/4267969/pexels-photo-4267969.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Cozonac Tradițional" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Tradițional</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Tradițional</span></div>
       <div class="card-body">
-        <div class="card-code">013</div>
         <div class="card-name">Cozonac Tradițional</div>
         <div class="card-desc">Cu nucă, cacao și stafide — rețeta bunicii, exact cum îl știai din copilărie.</div>
         <div class="card-footer">
           <div class="card-price">45 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
-    <div class="product-card reveal" data-cat="clasic desert">
+    <div class="product-card reveal-scale" style="--delay:1140ms" data-cat="clasic desert">
       <div class="card-img-wrap">
         <img src="data:image/png;base64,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" alt="Cremșnit" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Clasic RO</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-gold">Clasic RO</span></div>
       <div class="card-body">
-        <div class="card-code">R02</div>
         <div class="card-name">Cremșnit</div>
         <div class="card-desc">Straturi de foietaj crocant cu cremă de vanilie bogată — desertul preferat al bunicii.</div>
         <div class="card-footer">
           <div class="card-price">12 <small>lei</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
-    <div class="product-card reveal" data-cat="desert">
+    <div class="product-card reveal-scale" style="--delay:1200ms" data-cat="desert">
       <div class="card-img-wrap">
         <img src="https://images.pexels.com/photos/16604438/pexels-photo-16604438.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Mochi Japonez" loading="lazy">
         <div class="overlay"></div>
+        <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Exotic</span></div>
+        <button class="card-quick-view">Ver Rapid</button>
       </div>
-      <div class="card-badge-wrap"><span class="cbadge cbadge-pink">Exotic</span></div>
       <div class="card-body">
-        <div class="card-code">017</div>
         <div class="card-name">Mochi Japonez</div>
         <div class="card-desc">Bile de orez glutinos cu umplutură cremoasă de înghețată — delicat, răcoritor, original.</div>
         <div class="card-footer">
           <div class="card-price">12 <small>lei / buc</small></div>
-          <button class="card-add">♡</button>
+          <button class="card-add" title="Adaugă la favorite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
         </div>
       </div>
     </div>
 
+  
   </div><!-- /products-grid -->
 
-  <div class="offer-strip reveal">
+  <div class="offer-strip reveal-up">
     <div>
       <h3>☕ Pachete Speciale cu Cafea</h3>
       <p>Un produs artizanal la alegere + cafea espresso preparată proaspăt.<br>Perfecte pentru pauza de dimineață sau întâlnirile cu prietenii.</p>
@@ -1100,34 +1003,37 @@ footer {
 <section id="despre">
   <div class="about-imgs reveal-left">
     <div class="a-img">
-      <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Desert artizanal">
+      <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=800&h=500&fit=crop" alt="Desert artizanal" loading="lazy">
     </div>
     <div class="a-img">
-      <img src="https://images.pexels.com/photos/913135/pexels-photo-913135.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Tort">
+      <img src="https://images.pexels.com/photos/913135/pexels-photo-913135.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Tort" loading="lazy">
     </div>
     <div class="a-img">
-      <img src="https://images.pexels.com/photos/239578/pexels-photo-239578.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Prajituri">
+      <img src="https://images.pexels.com/photos/239578/pexels-photo-239578.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Prajituri" loading="lazy">
     </div>
+    <div class="about-img-label">Din 2025 · Târgu-Mureș</div>
   </div>
   <div class="about-right">
-    <div class="section-eyebrow reveal">Povestea noastră</div>
-    <h2 class="section-title reveal">De ce Dulcinella?</h2>
-    <p class="section-sub reveal">Fondată în 2025 de elevii Colegiului Economic „Transilvania" din Târgu-Mureș, Dulcinella s-a născut dintr-o dorință simplă: să păstrăm gustul prăjiturilor bunicii și să îl împărtășim cu toți cei care îl caută — fie că sunt la câteva străzi distanță sau la mii de kilometri depărtare.</p>
-    <p class="section-sub reveal" style="margin-top:-0.5rem; margin-bottom:2rem;">Nu vindem doar dulciuri. Livrăm emoție, tradiție și sentimentul de acasă pentru românii din întreaga lume.</p>
-    <div class="stats-grid reveal">
-      <div class="stat-card">
+    <div class="section-eyebrow reveal-fade">Povestea noastră</div>
+    <h2 class="section-title reveal-up">De ce Dulcinella?</h2>
+    <p class="section-sub reveal-up" style="--delay:60ms">Fondată în 2025 de elevii Colegiului Economic „Transilvania" din Târgu-Mureș, Dulcinella s-a născut dintr-o dorință simplă: să păstrăm gustul prăjiturilor bunicii și să îl împărtășim cu toți cei care îl caută.</p>
+    <blockquote class="brand-quote reveal-up" style="--delay:120ms">
+      „Nu vindem doar dulciuri. Livrăm emoție, tradiție și sentimentul de acasă pentru românii din întreaga lume."
+    </blockquote>
+    <div class="stats-grid">
+      <div class="stat-card reveal-up" style="--delay:0ms" data-count="5.8" data-suffix="M">
         <span class="n">5.8M</span>
         <span class="l">Români în diaspora — piața noastră principală</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card reveal-up" style="--delay:80ms" data-count="20" data-suffix="+">
         <span class="n">20+</span>
         <span class="l">Produse artizanale preparate zilnic</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card reveal-up" style="--delay:160ms" data-count="0" data-suffix="">
         <span class="n">0</span>
         <span class="l">Conservanți sau coloranți artificiali</span>
       </div>
-      <div class="stat-card">
+      <div class="stat-card reveal-up" style="--delay:240ms" data-count="100" data-suffix="%">
         <span class="n">100%</span>
         <span class="l">Ingrediente de la furnizori locali</span>
       </div>
@@ -1137,22 +1043,32 @@ footer {
 
 <!-- LIVRARE -->
 <section id="livrare">
-  <div class="section-eyebrow reveal">Ajungem la tine</div>
-  <h2 class="section-title reveal">Livrăm Cu Drag</h2>
-  <p class="section-sub reveal" style="max-width:520px; margin-bottom:0">Local sau internațional — ne asigurăm că produsele ajung la tine în condiții perfecte.</p>
+  <div class="section-eyebrow reveal-fade">Ajungem la tine</div>
+  <h2 class="section-title reveal-up">Livrăm Cu Drag</h2>
+  <p class="section-sub reveal-up" style="--delay:60ms; max-width:520px; margin-bottom:0">Local sau internațional — ne asigurăm că produsele ajung la tine în condiții perfecte.</p>
   <div class="delivery-grid">
-    <div class="del-card reveal">
-      <div class="icon-wrap">🏪</div>
+    <div class="del-card reveal-up" style="--delay:0ms">
+      <div class="icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <span class="del-meta">Luni–Sâmbătă · 8:00–18:00</span>
       <h3>În Locație</h3>
       <p>Vizitează cofetăria noastră din Târgu-Mureș, str. Călimanului, nr. 1. Ambianță caldă, produse proaspete în fiecare zi.</p>
     </div>
-    <div class="del-card reveal">
-      <div class="icon-wrap">🚚</div>
+    <div class="del-card reveal-up" style="--delay:100ms">
+      <div class="icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <span class="del-meta">Livrare în 2–4 ore</span>
       <h3>Livrare Locală</h3>
       <p>Comandă online și livrăm direct la ușa ta în Târgu-Mureș. Comenzi 24/7 — produse pregătite proaspete în ziua livrării.</p>
     </div>
-    <div class="del-card reveal">
-      <div class="icon-wrap">✈️</div>
+    <div class="del-card del-card--featured reveal-up" style="--delay:200ms">
+      <div class="icon-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      </div>
+      <span class="del-recomandat">Recomandat</span>
+      <span class="del-meta">3–7 zile lucrătoare</span>
       <h3>Livrare Internațională</h3>
       <p>Livrăm dulciuri românești tradiționale pentru românii din diaspora. Ambalaje speciale certificate pentru transport sigur.</p>
     </div>
@@ -1162,10 +1078,10 @@ footer {
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-left">
-    <div class="section-eyebrow reveal">Hai să vorbim</div>
-    <h2 class="section-title reveal">Contact</h2>
-    <p class="section-sub reveal" style="margin-bottom:2rem;">Suntem mereu bucuroși să auzim de la voi — fie că vreți o comandă, o întrebare sau o colaborare.</p>
-    <ul class="contact-info reveal">
+    <div class="section-eyebrow reveal-fade">Hai să vorbim</div>
+    <h2 class="section-title reveal-up">Contact</h2>
+    <p class="section-sub reveal-up" style="--delay:60ms; margin-bottom:2rem;">Suntem mereu bucuroși să auzim de la voi — fie că vreți o comandă, o întrebare sau o colaborare.</p>
+    <ul class="contact-info reveal-up" style="--delay:120ms">
       <li>
         <div class="ic">📍</div>
         <div><strong>Adresă</strong>Târgu-Mureș, str. Călimanului, nr. 1<br>Colegiul Economic „Transilvania"</div>
@@ -1177,9 +1093,9 @@ footer {
       <li>
         <div class="ic">📱</div>
         <div><strong>Social Media</strong>
-          <a href="https://www.instagram.com/dulci_nella?igsh=cXpheHNtenp1ZzJm" target="_blank" style="color:var(--pink-deep);text-decoration:none;">Instagram</a> ·
-          <a href="https://www.facebook.com/share/18C93S6fqU/?mibextid=wwXIfr" target="_blank" style="color:var(--pink-deep);text-decoration:none;">Facebook</a> ·
-          <a href="https://www.tiktok.com/@fe.dulcinella?_r=1&_t=ZN-94b3jftkV42" target="_blank" style="color:var(--pink-deep);text-decoration:none;">TikTok</a>
+          <a href="https://www.instagram.com/dulci_nella?igsh=cXpheHNtenp1ZzJm" target="_blank">Instagram</a> ·
+          <a href="https://www.facebook.com/share/18C93S6fqU/?mibextid=wwXIfr" target="_blank">Facebook</a> ·
+          <a href="https://www.tiktok.com/@fe.dulcinella?_r=1&_t=ZN-94b3jftkV42" target="_blank">TikTok</a>
         </div>
       </li>
       <li>
@@ -1188,11 +1104,51 @@ footer {
       </li>
     </ul>
   </div>
-  <div class="contact-right reveal">
-    <p>Vrei să plasezi o comandă pentru un eveniment special sau livrare internațională? Scrie-ne și răspundem în cel mai scurt timp!</p>
-    <a href="mailto:fe.dulcinella@gmail.com">fe.dulcinella@gmail.com</a>
+  <div class="contact-right reveal-right" style="--delay:100ms">
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-name">Nume</label>
+          <input type="text" id="cf-name" placeholder="Prenume Nume" required>
+        </div>
+        <div class="form-group">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" placeholder="exemplu@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cf-subject">Subiect</label>
+        <select id="cf-subject">
+          <option>Comandă specială</option>
+          <option>Livrare internațională</option>
+          <option>Colaborare</option>
+          <option>Altele</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cf-msg">Mesaj</label>
+        <textarea id="cf-msg" rows="4" placeholder="Scrie-ne..." required></textarea>
+      </div>
+      <button type="submit" class="btn-primary btn-form">
+        Trimite Mesajul <span class="arrow">→</span>
+      </button>
+    </form>
   </div>
 </section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-strip">
+  <div class="newsletter-inner">
+    <div>
+      <h3 class="newsletter-title reveal-up">Rămâi la curent cu noutățile</h3>
+      <p class="newsletter-sub reveal-up" style="--delay:60ms">Oferte exclusive, produse noi și inspirație dulce — direct în inbox.</p>
+    </div>
+    <form class="newsletter-form reveal-right" style="--delay:120ms" id="newsletterForm">
+      <input type="email" placeholder="Adresa ta de email" required>
+      <button type="submit">Abonează-te</button>
+    </form>
+  </div>
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -1200,16 +1156,10 @@ footer {
     <div>
       <span class="footer-brand-name">Dulcinella</span>
       <p class="footer-desc">Cofetărie artizanală fondată în 2025 de elevii Colegiului Economic „Transilvania" Târgu-Mureș. Dulcele răsfăț pentru toți — local și internațional.</p>
-      <div style="display:flex;gap:1rem;margin-top:1.2rem;">
-        <a href="https://www.instagram.com/dulci_nella?igsh=cXpheHNtenp1ZzJm" target="_blank" title="Instagram" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:rgba(232,160,160,0.12);color:rgba(245,213,213,0.6);text-decoration:none;font-size:1.2rem;transition:background 0.2s,color 0.2s;" onmouseover="this.style.background='var(--pink-deep)';this.style.color='white'" onmouseout="this.style.background='rgba(232,160,160,0.12)';this.style.color='rgba(245,213,213,0.6)'">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <a href="https://www.facebook.com/share/18C93S6fqU/?mibextid=wwXIfr" target="_blank" title="Facebook" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:rgba(232,160,160,0.12);color:rgba(245,213,213,0.6);text-decoration:none;font-size:1.2rem;transition:background 0.2s,color 0.2s;" onmouseover="this.style.background='var(--pink-deep)';this.style.color='white'" onmouseout="this.style.background='rgba(232,160,160,0.12)';this.style.color='rgba(245,213,213,0.6)'">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@fe.dulcinella?_r=1&_t=ZN-94b3jftkV42" target="_blank" title="TikTok" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:rgba(232,160,160,0.12);color:rgba(245,213,213,0.6);text-decoration:none;font-size:1.2rem;transition:background 0.2s,color 0.2s;" onmouseover="this.style.background='var(--pink-deep)';this.style.color='white'" onmouseout="this.style.background='rgba(232,160,160,0.12)';this.style.color='rgba(245,213,213,0.6)'">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-        </a>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/dulci_nella?igsh=cXpheHNtenp1ZzJm" target="_blank" class="social-link" title="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="https://www.facebook.com/share/18C93S6fqU/?mibextid=wwXIfr" target="_blank" class="social-link" title="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://www.tiktok.com/@fe.dulcinella?_r=1&_t=ZN-94b3jftkV42" target="_blank" class="social-link" title="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
       </div>
     </div>
     <div class="footer-col">
@@ -1222,7 +1172,16 @@ footer {
       </ul>
     </div>
     <div class="footer-col">
-      <h4>Info firmă</h4>
+      <h4>Categorii</h4>
+      <ul>
+        <li><a href="#meniu" onclick="filterProductsById('clasic')">Clasice Românești</a></li>
+        <li><a href="#meniu" onclick="filterProductsById('tort')">Torturi</a></li>
+        <li><a href="#meniu" onclick="filterProductsById('desert')">Deserturi</a></li>
+        <li><a href="#meniu" onclick="filterProductsById('patiserie')">Patiserie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info Firmă</h4>
       <ul>
         <li><a href="#">CIF: 83251748</a></li>
         <li><a href="#">Nr. ROCT: J26/5948/2025</a></li>
@@ -1233,29 +1192,101 @@ footer {
   </div>
   <div class="footer-bottom">
     <span>© 2025 F.E. Dulcinella S.R.L. · Colegiul Economic „Transilvania" Târgu-Mureș</span>
-    <span>Firmă de Exercițiu · Uz Didactic</span>
+    <div class="footer-trust">
+      <span class="trust-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Plată Securizată
+      </span>
+      <span class="trust-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        100% Natural
+      </span>
+      <span class="trust-item">Firmă de Exercițiu · Uz Didactic</span>
+    </div>
   </div>
 </footer>
 
 <script>
-// Scroll reveal
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+// ── NAV: scroll-aware + active section ──
+const nav = document.getElementById('mainNav');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  const heroImg = document.querySelector('.hero-img-main img');
+  if (heroImg && window.scrollY < window.innerHeight) {
+    heroImg.style.transform = 'scale(1.04) translateY(' + (window.scrollY * 0.15) + 'px)';
+  }
+}, { passive: true });
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
   });
+}, { threshold: 0.3 });
+sections.forEach(s => sectionObserver.observe(s));
+
+// ── MOBILE MENU ──
+const burger = document.getElementById('navBurger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobileMenu() {
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── SCROLL REVEAL ──
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
 }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
 function revealAll() {
-  document.querySelectorAll('.reveal, .reveal-left').forEach(el => {
+  document.querySelectorAll('.reveal-up,.reveal-left,.reveal-right,.reveal-scale,.reveal-fade,.reveal').forEach(el => {
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight) el.classList.add('visible');
     else io.observe(el);
   });
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealAll);
-else revealAll();
-setTimeout(revealAll, 200);
+document.addEventListener('DOMContentLoaded', revealAll);
+setTimeout(revealAll, 150);
 
+// ── COUNT-UP STATS ──
+function animateCount(el, target, suffix) {
+  const duration = 1800, isFloat = String(target).includes('.');
+  const start = performance.now();
+  const update = (time) => {
+    const progress = Math.min((time - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = eased * target;
+    el.textContent = (isFloat ? val.toFixed(1) : Math.floor(val)) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const card = entry.target;
+      const nEl = card.querySelector('.n');
+      const count = parseFloat(card.dataset.count);
+      const suffix = card.dataset.suffix || '';
+      if (nEl && !isNaN(count)) animateCount(nEl, count, suffix);
+      statsObserver.unobserve(card);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-card[data-count]').forEach(c => statsObserver.observe(c));
+
+// ── PRODUCT FILTER ──
 function filterProducts(btn, cat) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -1266,13 +1297,45 @@ function filterProducts(btn, cat) {
     if (show) card.classList.add('visible');
   });
 }
+function filterProductsById(cat) {
+  const btn = document.querySelector('.filter-btn[onclick*=\'' + cat + '\']');
+  if (btn) filterProducts(btn, cat);
+}
 
+// ── WISHLIST / HEART ──
 document.querySelectorAll('.card-add').forEach(btn => {
   btn.addEventListener('click', function() {
-    this.textContent = this.textContent === '♡' ? '♥' : '♡';
-    this.style.background = this.textContent === '♥' ? 'var(--pink-deep)' : '';
-    this.style.color = this.textContent === '♥' ? 'white' : '';
+    this.classList.toggle('active');
+    this.classList.add('pulse');
+    this.addEventListener('animationend', () => this.classList.remove('pulse'), { once: true });
   });
+});
+
+// ── MAGNETIC CARD TILT ──
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width  - 0.5;
+    const y = (e.clientY - rect.top)  / rect.height - 0.5;
+    card.style.transform = 'translateY(-8px) perspective(600px) rotateX(' + (-y*5) + 'deg) rotateY(' + (x*5) + 'deg)';
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// ── CONTACT FORM ──
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  this.innerHTML = '<div class="form-success"><div class="form-success-icon">✓</div><h3>Mesaj trimis!</h3><p>Îți vom răspunde la adresa de email indicată în cel mai scurt timp posibil.</p></div>';
+});
+
+// ── NEWSLETTER FORM ──
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button');
+  btn.textContent = '✓ Abonat!';
+  btn.style.background = 'var(--rose-600)';
+  this.querySelector('input').disabled = true;
+  btn.disabled = true;
 });
 </script>
 </body>
